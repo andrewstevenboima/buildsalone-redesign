@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Salone – Redesign Concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Build Salone provides access to the networks, resources and inspiration to build, fund and scale impactful startups in Sierra Leone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1A2B;        /* deep navy: headings, dark sections */
+  --text:#3B4656;       /* body copy */
+  --muted:#6B7686;
+  --line:#E3E7EC;
+  --bg:#FFFFFF;
+  --soft:#F5F7F9;
+  --green:#1EB53A;      /* Sierra Leone flag green */
+  --green-dk:#138A2B;
+  --blue:#0072C6;       /* Sierra Leone flag blue */
+  --radius:14px;
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;font-weight:700}
+h1{font-size:clamp(2.3rem,5vw,3.6rem)}
+h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+h3{font-size:1.125rem;letter-spacing:-.01em;font-weight:600}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dk);margin-bottom:14px}
+.lead{font-size:1.125rem;color:var(--text);max-width:620px}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.sec-head p{color:var(--muted)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dk)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:16px;height:16px}
+
+/* Announcement */
+.concept{background:#FEF3C7;color:#78350F;font-size:.82rem;text-align:center;padding:7px 16px}
+.concept a{text-decoration:underline;font-weight:600}
+.announce{background:var(--ink);color:#fff;font-size:.85rem;text-align:center;padding:9px 16px}
+.announce b{color:#7CE08F;font-weight:600}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);font-size:1.15rem;letter-spacing:-.01em}
+.flag{display:flex;flex-direction:column;width:26px;height:20px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.flag i{flex:1}
+.flag i:nth-child(1){background:var(--green)}
+.flag i:nth-child(2){background:#fff}
+.flag i:nth-child(3){background:var(--blue)}
+.nav ul{display:flex;gap:32px;list-style:none;font-size:.95rem;font-weight:500}
+.nav ul a{color:var(--text)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:10px 18px}
+.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--ink)}
+
+/* Hero */
+.hero{padding:80px 0 72px;background:linear-gradient(180deg,#fff 0%,var(--soft) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:24px}
+.dot{width:8px;height:8px;border-radius:50%;background:#F59E0B;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.hero h1 .accent{color:var(--green-dk)}
+.hero .lead{margin:22px 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-media{position:relative}
+.hero-media img{border-radius:20px;aspect-ratio:5/4;height:auto;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(14,26,43,.45)}
+.facts-card{position:absolute;left:-28px;bottom:-28px;background:#fff;border-radius:var(--radius);padding:18px 22px;box-shadow:0 18px 40px -16px rgba(14,26,43,.3);border:1px solid var(--line);min-width:250px}
+.facts-card .t{font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.facts-card dl{display:grid;grid-template-columns:auto auto;gap:6px 24px;font-size:.92rem}
+.facts-card dt{color:var(--muted)}
+.facts-card dd{color:var(--ink);font-weight:600;text-align:right}
+
+/* Stats strip */
+.stats{padding:0;border-bottom:1px solid var(--line);background:var(--soft)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:34px 24px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat .n{font-size:2.2rem;font-weight:700;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.stat .l{font-size:.92rem;color:var(--muted);margin-top:8px}
+
+/* Why */
+.why .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.why blockquote{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.02em;line-height:1.2;border-left:4px solid var(--green);padding-left:24px}
+.why p{font-size:1.1rem;margin-bottom:16px}
+
+/* Programme */
+.program{background:var(--soft)}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.stage-tab{all:unset;cursor:pointer;display:block;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;transition:border-color .15s,box-shadow .15s}
+.stage-tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage-tab .wk{font-size:.8rem;color:var(--muted);font-weight:500}
+.stage-tab .nm{font-size:1.15rem;font-weight:700;color:var(--ink);margin-top:6px;display:flex;align-items:center;gap:10px}
+.stage-tab .num{width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--ink);display:grid;place-items:center;font-size:.85rem;font-weight:700}
+.stage-tab .bar{height:4px;border-radius:4px;background:var(--line);margin-top:16px;overflow:hidden}
+.stage-tab .bar span{display:block;height:100%;background:var(--green)}
+.stage-tab[aria-selected="true"]{border-color:var(--green);box-shadow:0 10px 30px -18px rgba(19,138,43,.6)}
+.stage-tab[aria-selected="true"] .num{background:var(--green);color:#fff}
+.stage-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.stage-panel h3{font-size:1.6rem;margin-bottom:12px}
+.stage-panel .goal{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--green-dk);margin-bottom:10px}
+.checks{list-style:none;display:grid;gap:14px}
+.checks li{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500}
+.checks li:last-child{border-bottom:0}
+.checks svg{flex:none;width:22px;height:22px;color:var(--green);margin-top:1px}
+.outcome-label{font-size:.85rem;font-weight:600;color:var(--muted);margin-bottom:14px}
+
+/* Sectors */
+.sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sector{border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .15s,transform .15s}
+.sector:hover{border-color:#C9D1DA;transform:translateY(-2px)}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px}
+.ico svg{width:24px;height:24px}
+.sector p{color:var(--muted);font-size:.95rem;margin-top:6px}
+.c1{background:#E8F7EC;color:#138A2B}
+.c2{background:#FEF3E2;color:#C2680C}
+.c3{background:#E6F1FA;color:#0062AA}
+.c4{background:#FDECEC;color:#C03434}
+.c5{background:#EFEAFB;color:#6342C4}
+.c6{background:#EAF4F4;color:#1F7A7A}
+
+/* Offer */
+.offer{background:var(--ink);color:#C6CED9}
+.offer h2,.offer h3{color:#fff}
+.offer .eyebrow{color:#7CE08F}
+.offer .wrap{display:block}
+.offer h2{max-width:640px}
+.offer-list{margin-top:44px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.offer-item{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:26px;border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);background:rgba(255,255,255,.03)}
+.offer-item h3{margin-bottom:4px}
+.offer-item .oi{width:44px;height:44px;border-radius:10px;background:rgba(124,224,143,.12);color:#7CE08F;display:grid;place-items:center}
+.offer-item .oi svg{width:22px;height:22px}
+.offer-item h3{font-size:1rem}
+.offer-item p{font-size:.95rem;color:#9AA6B5}
+.soon{display:inline-block;font-size:.75rem;font-weight:600;color:#FCD34D;background:rgba(252,211,77,.12);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px}
+
+/* Cohort */
+.cohort .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.cohort-card{border:1px solid var(--line);border-radius:20px;padding:36px;background:linear-gradient(160deg,#fff 0%,var(--soft) 100%)}
+.cohort-card .row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.cohort-card .row:last-of-type{border-bottom:0}
+.cohort-card .row span:first-child{color:var(--muted)}
+.cohort-card .row span:last-child{color:var(--ink);font-weight:600}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:24px 0 8px}
+.seats i{aspect-ratio:1;border-radius:6px;background:#fff;border:1.5px dashed #B8C2CE}
+.seats-cap{font-size:.85rem;color:var(--muted)}
+
+/* Apply */
+.apply{background:var(--soft)}
+.apply .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.steps{list-style:none;margin-top:32px;counter-reset:s;display:grid;gap:0}
+.steps li{position:relative;padding:0 0 28px 56px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:-2px;width:38px;height:38px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-weight:700;color:var(--ink);font-size:.9rem}
+.steps li::after{content:"";position:absolute;left:19px;top:40px;bottom:4px;width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;color:var(--ink);font-weight:600;padding-top:6px}
+.notify{background:#fff;border:1px solid var(--line);border-radius:20px;padding:40px;box-shadow:0 24px 50px -32px rgba(14,26,43,.35)}
+.closed{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.notify h3{font-size:1.75rem;letter-spacing:-.02em;font-weight:700;margin-bottom:10px}
+.notify p{color:var(--muted);margin-bottom:24px}
+.notify form{display:flex;gap:10px;flex-wrap:wrap}
+.notify input{flex:1 1 220px;min-width:0;padding:13px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink)}
+.notify input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.fine{font-size:.82rem;color:var(--muted);margin-top:12px}
+.thanks{display:none;color:var(--green-dk);font-weight:600;margin-top:12px}
+
+/* Footer */
+footer{background:var(--ink);color:#9AA6B5;padding:64px 0 32px;font-size:.95rem}
+footer .top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+footer .logo{color:#fff;margin-bottom:14px}
+footer h4{color:#fff;font-size:.85rem;font-weight:600;margin-bottom:14px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a:hover{color:#fff}
+footer .bottom{padding-top:24px;font-size:.85rem}
+
+/* Responsive */
+@media (max-width:960px){
+  section{padding:72px 0}
+  .hero .wrap,.why .wrap,.offer .wrap,.cohort .wrap,.apply .wrap,.sec-head,.stage-panel{grid-template-columns:1fr}
+  .sec-head{gap:16px}
+  .stages{grid-template-columns:repeat(2,1fr)}
+  .sector-grid{grid-template-columns:repeat(2,1fr)}
+  .facts-card{left:16px;bottom:-24px}
+  .hero{padding-bottom:88px}
+  .stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:0}
+  footer .top{grid-template-columns:1fr 1fr}
+  footer .top>div:first-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .nav ul,.nav .btn{display:none}
+  .menu-btn{display:block}
+  .nav.open ul{display:flex;flex-direction:column;gap:0;position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px 16px}
+  .nav.open ul a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .wrap{padding:0 16px}
+  .sector-grid,.offer-list{grid-template-columns:1fr}
+  .stage-panel{padding:24px}
+  .notify{padding:24px}
+  .cohort-card{padding:24px}
+  .seats{grid-template-columns:repeat(5,1fr)}
+  .facts-card{position:static;margin-top:16px;min-width:0}
+  .hero{padding:56px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="concept">Redesign concept for review · Not the official Build Salone website · Official site: <a href="https://buildsalone.com" rel="noopener">buildsalone.com</a></div>
+<div class="announce"><b>Cohort 01</b> · Applications open January 2027 · 10 seats</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Build Salone home"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Build Salone</a>
+    <ul id="menu">
+      <li><a href="#program">Programme</a></li>
+      <li><a href="#sectors">Sectors</a></li>
+      <li><a href="#offer">What you get</a></li>
+      <li><a href="#cohort">Cohort</a></li>
+    </ul>
+    <a href="#apply" class="btn btn-primary">Get notified</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="menu" onclick="const n=document.getElementById('nav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="status"><span class="dot"></span>Applications closed · Opening January 2027</span>
+      <h1>Build, fund and scale startups <span class="accent">in Sierra Leone.</span></h1>
+      <p class="lead">A 20-week, in-person programme in Freetown giving founders access to the networks, resources and inspiration to build impactful companies.</p>
+      <div class="cta-row">
+        <a href="#apply" class="btn btn-primary">Get notified when applications open
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#program" class="btn btn-ghost">How the programme works</a>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="founders.webp" alt="Two founders testing a small solar-powered device at a workbench" width="800" height="597">
+      <div class="facts-card" aria-label="Cohort 01 at a glance">
+        <div class="t">Cohort 01</div>
+        <dl>
+          <dt>Applications</dt><dd>Closed</dd>
+          <dt>Opening</dt><dd>January 2027</dd>
+          <dt>Seats</dt><dd>10 startups</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats" aria-label="Programme in numbers">
+  <div class="wrap">
+    <div class="stat"><div class="n">20</div><div class="l">Weeks, in person in Freetown</div></div>
+    <div class="stat"><div class="n">10</div><div class="l">Startups per cohort</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">Stages, foundation to launch</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Sectors we back</div></div>
+  </div>
+</section>
+
+<!-- Why -->
+<section class="why">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Why Build Salone</span>
+      <blockquote>Old thinking won't save us.</blockquote>
+    </div>
+    <div>
+      <p>By almost every measure of growth and prosperity, Sierra Leone is falling behind.</p>
+      <p>Build Salone exists to change that, one company at a time. We give founders access to the networks, resources and inspiration to build, fund and scale impactful startups, so that the next generation of Sierra Leonean businesses is built here, for here.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Programme -->
+<section class="program" id="program">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">The programme</span>
+        <h2>Twenty weeks. Built in four stages.</h2>
+      </div>
+      <p>Building a company is like building a house: foundation first, roof later. Each stage has one job, and you move on once that job is done.</p>
+    </div>
+
+    <div class="stages" role="tablist" aria-label="Programme stages">
+      <button class="stage-tab" role="tab" aria-selected="true" aria-controls="panel" data-i="0"><div class="wk">Weeks 1–4</div><div class="nm"><span class="num">1</span>Foundation</div><div class="bar"><span style="width:20%"></span></div></button>
+      <button class="stage-tab" role="tab" aria-selected="false" aria-controls="panel" data-i="1"><div class="wk">Weeks 5–10</div><div class="nm"><span class="num">2</span>Frame</div><div class="bar"><span style="width:50%"></span></div></button>
+      <button class="stage-tab" role="tab" aria-selected="false" aria-controls="panel" data-i="2"><div class="wk">Weeks 11–16</div><div class="nm"><span class="num">3</span>Roof</div><div class="bar"><span style="width:80%"></span></div></button>
+      <button class="stage-tab" role="tab" aria-selected="false" aria-controls="panel" data-i="3"><div class="wk">Weeks 17–20</div><div class="nm"><span class="num">4</span>Open doors</div><div class="bar"><span style="width:100%"></span></div></button>
+    </div>
+
+    <div class="stage-panel" id="panel" role="tabpanel" aria-live="polite">
+      <div>
+        <div class="goal" id="p-goal">Stage 1 · Weeks 1–4</div>
+        <h3 id="p-name">Foundation</h3>
+        <p id="p-text">Prove the problem is real before you build anything. You'll talk to customers in Freetown and the provinces, and work out whether the numbers hold up in Leones.</p>
+      </div>
+      <div>
+        <div class="outcome-label">By the end of this stage you'll have</div>
+        <ul class="checks" id="p-list"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Sectors -->
+<section id="sectors">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">What we back</span>
+        <h2>Six sectors that matter here.</h2>
+      </div>
+      <p>We look for founders tackling everyday problems in Sierra Leone: feeding people, powering homes, moving money, and keeping communities healthy and learning.</p>
+    </div>
+    <div class="sector-grid">
+      <article class="sector"><div class="ico c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M12 15c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></svg></div><h3>Agriculture &amp; food</h3><p>Rice, cocoa, cassava, processing, storage</p></article>
+      <article class="sector"><div class="ico c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Energy &amp; off-grid power</h3><p>Solar, mini-grids, clean cooking</p></article>
+      <article class="sector"><div class="ico c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><path d="M12 6v6M10 8h3a1 1 0 0 1 0 2h-2a1 1 0 0 0 0 2h3"/></svg></div><h3>Fintech &amp; payments</h3><p>Mobile money, savings, credit, insurance</p></article>
+      <article class="sector"><div class="ico c4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a5 5 0 0 0-8.8-3.2 5 5 0 0 0-8.8 3.2c0 5.4 8.8 11.4 8.8 11.4s8.8-6 8.8-11.4z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></svg></div><h3>Health</h3><p>Clinics, pharmacy supply, diagnostics</p></article>
+      <article class="sector"><div class="ico c5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div><h3>Education &amp; skills</h3><p>Learning tools, vocational training</p></article>
+      <article class="sector"><div class="ico c6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></div><h3>Logistics &amp; trade</h3><p>Delivery, transport, market access</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- What you get -->
+<section class="offer" id="offer">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">What you get</span>
+      <h2>Support for founders building in a hard market.</h2>
+      <div class="offer-list">
+        <div class="offer-item"><div class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a1.5 1.5 0 0 1 0 3h-2a1.5 1.5 0 0 0 0 3H14"/></svg></div><div><h3>Seed funding <span class="soon">Details coming soon</span></h3><p>Investment to help the strongest teams get to market.</p></div></div>
+        <div class="offer-item"><div class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><div><h3>Workspace in Freetown</h3><p>A desk, reliable power and internet for the whole programme.</p></div></div>
+        <div class="offer-item"><div class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>20 weeks, in person</h3><p>A structured, four-stage programme from validated problem to launch.</p></div></div>
+        <div class="offer-item"><div class="oi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.6.2 4.6 2 5.4 5.4"/></svg></div><div><h3>A cohort of 10 startups</h3><p>Build alongside other founders solving real problems in Sierra Leone.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Cohort -->
+<section class="cohort" id="cohort">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The founding cohort</span>
+      <h2>10 seats. Opening January 2027.</h2>
+      <p class="lead" style="margin-top:18px">Cohort 01 is our first. The founders who join will help shape how Build Salone works for every cohort that follows.</p>
+      <div class="cta-row" style="margin-top:28px"><a href="#apply" class="btn btn-primary">Get notified</a></div>
+    </div>
+    <div class="cohort-card">
+      <div class="row"><span>Cohort</span><span>01, the founding cohort</span></div>
+      <div class="row"><span>Starts</span><span>January 2027</span></div>
+      <div class="row"><span>Location</span><span>Freetown, in person</span></div>
+      <div class="row"><span>Length</span><span>20 weeks</span></div>
+      <div class="seats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="seats-cap">10 of 10 seats open</div>
+    </div>
+  </div>
+</section>
+
+<!-- Apply -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">How to apply</span>
+      <h2>Start building with us.</h2>
+      <ol class="steps">
+        <li><b>Written application</b>Tell us about your team, the problem and your progress so far.</li>
+        <li><b>30-minute founder call</b>A conversation with the Build Salone team.</li>
+        <li><b>Meet the team in Freetown</b>Spend time with us in person.</li>
+        <li><b>Offer</b>Join Cohort 01.</li>
+      </ol>
+    </div>
+    <div class="notify">
+      <span class="closed"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Applications closed</span>
+      <h3>Applications open January 2027.</h3>
+      <p>Cohort 01 will have 10 seats. Leave your email and we'll tell you the day applications open.</p>
+      <form onsubmit="event.preventDefault();this.style.display='none';document.getElementById('thanks').style.display='block'">
+        <label for="email" class="sr" style="position:absolute;left:-9999px">Email address</label>
+        <input id="email" type="email" required placeholder="you@company.com" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Notify me</button>
+      </form>
+      <div class="thanks" id="thanks">Thanks, we'll be in touch in January.</div>
+      <div class="fine">We'll only email you about Build Salone applications.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="logo"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Build Salone</div>
+        <p style="max-width:380px">Access to the networks, resources and inspiration to build, fund and scale impactful startups in Sierra Leone.</p>
+      </div>
+      <div>
+        <h4>On this page</h4>
+        <ul><li><a href="#program">Programme</a></li><li><a href="#sectors">Sectors</a></li><li><a href="#offer">What you get</a></li><li><a href="#apply">Apply</a></li></ul>
+      </div>
+      <div>
+        <h4>Based in</h4>
+        <p>Freetown, Sierra Leone</p>
+      </div>
+    </div>
+    <div class="bottom">© 2026 Build Salone</div>
+  </div>
+</footer>
+
+<script>
+const stages=[
+  {w:"Stage 1 · Weeks 1–4",n:"Foundation",t:"Prove the problem is real before you build anything. You'll talk to customers in Freetown and the provinces, and work out whether the numbers hold up in Leones.",l:["50+ customer conversations, written up","Unit economics that work in the local market","A one-sentence problem statement you can defend"]},
+  {w:"Stage 2 · Weeks 5–10",n:"Frame",t:"Build the simplest version of your product that solves the problem you proved, and put it in front of real customers.",l:["A working first version in customers' hands","Your first paying or committed users","A clear picture of what to build next"]},
+  {w:"Stage 3 · Weeks 11–16",n:"Roof",t:"Turn early interest into a business. Sharpen your pricing, sales and operations so the company can grow.",l:["A repeatable way to win customers","Pricing and operations that hold up","A plan and the numbers to raise funding"]},
+  {w:"Stage 4 · Weeks 17–20",n:"Open doors",t:"Launch publicly and meet the investors, partners and customers who can help you scale.",l:["A public launch","Introductions to investors and partners","A 12-month plan for what comes next"]}
+];
+const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" opacity=".18" fill="currentColor" stroke="none"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>';
+const tabs=[...document.querySelectorAll('.stage-tab')];
+function show(i){
+  const s=stages[i];
+  tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===i));
+  document.getElementById('p-goal').textContent=s.w;
+  document.getElementById('p-name').textContent=s.n;
+  document.getElementById('p-text').textContent=s.t;
+  document.getElementById('p-list').innerHTML=s.l.map(x=>`<li>${tick}<span>${x}</span></li>`).join('');
+}
+tabs.forEach((t,i)=>{
+  t.addEventListener('click',()=>show(i));
+  t.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const n=(i+(e.key==='ArrowRight'?1:3))%4;tabs[n].focus();show(n);}
+  });
+});
+show(0);
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+</script>
+</body>
+</html>
